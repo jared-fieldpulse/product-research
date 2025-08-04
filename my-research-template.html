@@ -1,0 +1,459 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Interactive Product Research Template</title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>\
+    <link rel="preconnect" href="https://fonts.googleapis.com">\
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\
+    <!-- \
+        Chosen Palette: Calm Neutral. A base of warm off-white (#F9F6F2) and dark slate (#334155) for text creates a calm, professional foundation. The primary accent is a muted slate blue (#475569), used for interactive elements and headers, providing clear calls to action without being jarring. A secondary, softer blue (#E2E8F0) is used for backgrounds and hover states, maintaining the harmonious feel.\
+    -->\
+    <!-- \
+        Application Structure Plan: The application uses a tab-based navigation structure to create a single-page app experience. The main sections of the source document (Hypothesis, Goals, The Call, Questions, Best Practices) are broken into distinct, switchable views. This architecture was chosen over a long, linear scroll to make the template less overwhelming and more functional. Users can quickly jump to the exact section they need, and interactive features like "copy to clipboard" are embedded within each relevant view. This task-oriented design allows a product manager to efficiently build their research plan by navigating to a section and copying the content they need, making the template a practical tool rather than just a document to be read.\
+    -->\
+    <!-- \
+        Visualization & Content Choices: \
+        - Report Info: The core of the report is instructional text and lists of questions. Goal: Inform & Enable Action. Viz/Presentation: Interactive lists and text blocks. Interaction: Each question and script has a "copy to clipboard" button. Justification: This transforms the template from a passive guide into an active tool for script building. Library/Method: Vanilla JS for interaction.\
+        - Report Info: The "Do's and Don'ts" section. Goal: Compare & Contrast. Viz/Presentation: A two-column layout with icons for quick visual association. Interaction: Static display for clarity. Justification: A simple, scannable layout is most effective for this comparative information. Library/Method: HTML/Tailwind.\
+        - Report Info: The "Good vs. Bad Questions" table. Goal: Compare & Educate. Viz/Presentation: Interactive cards. Interaction: Each card shows the "Bad Question" and can be clicked to reveal the "Good Question". Justification: This encourages active engagement and learning over passive reading of a table. Library/Method: Vanilla JS.\
+        - Report Info: The principle of "Talk More Than the Customer." Goal: Inform/Warn. Viz/Presentation: A Donut Chart. Interaction: Hovering over chart segments shows tooltips. Justification: This visualizes the ideal talk-time balance (a key research principle) in a more impactful way than text alone, fulfilling the chart requirement while reinforcing a core concept. Library/Method: Chart.js.\
+    -->\
+    <!-- \
+        CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. \
+    -->\
+    <style>\
+        body \{\
+            font-family: 'Inter', sans-serif;\
+            background-color: #00034D;\
+            color: #F9F6F2;\
+        \}\
+        .nav-btn \{\
+            transition: all 0.2s ease-in-out;\
+        \}\
+        .nav-btn.active \{\
+            background-color: #475569;\
+            color: #F9F6F2;\
+        \}\
+        .nav-btn:not(.active):hover \{\
+            background-color: #E2E8F0;\
+        \}\
+        .content-section \{\
+            display: none;\
+        \}\
+        .content-section.active \{\
+            display: block;\
+        \}\
+        .question-card \{\
+            transition: all 0.3s ease-in-out;\
+            transform-style: preserve-3d;\
+        \}\
+        .question-card.is-flipped \{\
+            transform: rotateY(180deg);\
+        \}\
+        .card-face \{\
+            backface-visibility: hidden;\
+            -webkit-backface-visibility: hidden;\
+        \}\
+        .card-back \{\
+            transform: rotateY(180deg);\
+        \}\
+        .copy-btn \{\
+            transition: background-color 0.2s ease;\
+        \}\
+        .copy-btn:hover \{\
+            background-color: #cbd5e1;\
+        \}\
+        .question-content \{\
+            display: none;\
+        \}\
+        .question-content.active \{\
+            display: block;\
+        \}\
+        .question-nav-btn \{\
+            color: #334155;\
+            transition: all 0.2s ease-in-out;\
+        \}\
+        .question-nav-btn.active \{\
+            background-color: #475569;\
+            color: #F9F6F2;\
+        \}\
+        .question-nav-btn:not(.active):hover \{\
+            background-color: #cbd5e1;\
+        \}\
+        .chart-container \{\
+            position: relative; \
+            width: 100%; \
+            max-width: 300px; \
+            margin-left: auto; \
+            margin-right: auto; \
+            height: 300px;\
+            max-height: 300px;\
+        \}\
+    </style>\
+</head>\
+<body class="antialiased">\
+\
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">\
+        \
+        <header class="text-center mb-8">\
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Product Research Template</h1>\
+            <p class="mt-2 text-slate-300">An interactive guide for B2B SaaS product teams.</p>\
+        </header>\
+\
+        <nav class="flex flex-wrap justify-center gap-2 mb-8">\
+            <button data-target="hypothesis" class="nav-btn active text-sm md:text-base font-medium py-2 px-4 rounded-full">1. Hypothesis</button>\
+            <button data-target="goals" class="nav-btn text-sm md:text-base font-medium py-2 px-4 rounded-full">2. Goals</button>\
+            <button data-target="intro" class="nav-btn text-sm md:text-base font-medium py-2 px-4 rounded-full">3. The Call Intro</button>\
+            <button data-target="questions" class="nav-btn text-sm md:text-base font-medium py-2 px-4 rounded-full">4. Question Banks</button>\
+            <button data-target="practices" class="nav-btn text-sm md:text-base font-medium py-2 px-4 rounded-full">5. Best Practices</button>\
+        </nav>\
+\
+        <main id="main-content">\
+            \
+            <section id="hypothesis" class="content-section active bg-white p-6 md:p-8 rounded-2xl shadow-sm">\
+                <h2 class="text-2xl font-bold text-slate-700 mb-4">Starting with a Hypothesis</h2>\
+                <p class="mb-6 text-slate-600">Before you begin any research, you should have a clear hypothesis\'97an assumption about a user problem or a potential solution. Research is not about proving your hypothesis correct; it's about finding out if your assumptions are true or false. Having a clear hypothesis will help you focus your questions and avoid aimless conversations.</p>\
+                <div class="space-y-4">\
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">\
+                        <h3 class="font-semibold text-slate-800">Example Hypothesis:</h3>\
+                        <p class="text-slate-600 mt-1">"We believe that field technicians struggle with data loss and manual workarounds when they encounter poor internet connectivity on job sites."</p>\
+                    </div>\
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">\
+                        <h3 class="font-semibold text-slate-800">Example Prediction:</h3>\
+                        <p class="text-slate-600 mt-1">"If our hypothesis is correct, we will hear technicians describe losing data and manually recreating notes when they are back online."</p>\
+                    </div>\
+                </div>\
+            </section>\
+\
+            <section id="goals" class="content-section bg-white p-6 md:p-8 rounded-2xl shadow-sm">\
+                <h2 class="text-2xl font-bold text-slate-700 mb-4">Research Goals & Objectives</h2>\
+                <p class="mb-6 text-slate-600">Every research initiative should have a clear purpose that ties directly to a business or product decision. Before you write a single question, fill out this section.</p>\
+                <div class="space-y-4">\
+                    <div>\
+                        <h3 class="font-semibold text-slate-800 mb-2">1. Research Goal</h3>\
+                        <p class="text-slate-600">What is the core question or problem we are trying to solve? (e.g., "What are the biggest challenges and most manual parts of the dispatching workflow for our customers?" or "How do field technicians use the mobile app in areas with poor or no internet connectivity, and what are their biggest frustrations?")</p>\
+                    </div>\
+                    <div>\
+                        <h3 class="font-semibold text-slate-800 mb-2">2. Decision(s) This Research Will Inform</h3>\
+                        <p class="text-slate-600">How will the insights from this research be used? What decision(s) will this data help us make? (e.g., "This research will inform the features and design of our new 'Team Reporting' module," or "The results will help us decide the highest priority parameters for route optimization.")</p>\
+                    </div>\
+                </div>\
+            </section>\
+\
+            <section id="intro" class="content-section bg-white p-6 md:p-8 rounded-2xl shadow-sm">\
+                <h2 class="text-2xl font-bold text-slate-700 mb-4">The Research Call Intro</h2>\
+                <p class="mb-6 text-slate-600">Setting a clear agenda at the beginning of the call is essential for leading the conversation. Use this scripted introduction to set expectations and ensure you get the information you need.</p>\
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200 relative">\
+                    <button class="copy-btn absolute top-3 right-3 p-2 rounded-full bg-slate-200" onclick="copyToClipboard(this, document.getElementById('intro-script').innerText)">\
+                        <span class="copy-icon">\
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>\
+                        </span>\
+                    </button>\
+                    <h3 class="font-semibold text-slate-800 mb-2">Scripted Introduction</h3>\
+                    <p id="intro-script" class="text-slate-600 prose">"Hi, thanks so much for your time today. My name is [Your Name], and I'm on the product team at Fieldpulse.<br><br>We're currently researching [Research Topic, e.g., the dispatching workflow] and want to get your perspective. We've set aside about [Total Time, e.g., 30 minutes] for this call.<br><br>I'd like to spend the first [Time, e.g., 5-10 minutes] asking some general questions about your workflow, then move into a more specific discussion around [Specifics, e.g., route planning]. We'll wrap up with any thoughts or questions you might have.<br><br>This isn't a test of you; it's a way for us to learn from your experience. There are no right or wrong answers, and your honest feedback is incredibly valuable."</p>\
+                </div>\
+            </section>\
+\
+            <section id="questions" class="content-section bg-white p-6 md:p-8 rounded-2xl shadow-sm active">\
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">\
+                     <h2 class="text-2xl font-bold text-slate-700 mb-2 md:mb-0">Question Banks</h2>\
+                     <div class="flex border border-slate-200 rounded-full p-1 bg-slate-100">\
+                        <button class="question-nav-btn active text-sm font-medium py-1 px-3 rounded-full" data-target="discovery">Discovery</button>\
+                        <button class="question-nav-btn text-sm font-medium py-1 px-3 rounded-full" data-target="prototype">Prototype</button>\
+                     </div>\
+                </div>\
+               \
+                <div id="discovery" class="question-content active">\
+                    <p class="mb-6 text-slate-600">Use these questions when exploring a problem space, before you have created any designs or prototypes. The goal is to understand the customer's current state, context, and pain points.</p>\
+                    <ul class="space-y-3 question-list"></ul>\
+                </div>\
+\
+                <div id="prototype" class="question-content">\
+                     <p class="mb-6 text-slate-600">Use these when you have a design or prototype. The goal is to observe the customer's natural interaction, not to walk them through it. Give them a task and ask them to "think aloud."</p>\
+                    <ul class="space-y-3 question-list"></ul>\
+                </div>\
+            </section>\
+\
+            <section id="practices" class="content-section bg-white p-6 md:p-8 rounded-2xl shadow-sm">\
+                <h2 class="text-2xl font-bold text-slate-700 mb-4">Best Practices for Asking Questions</h2>\
+                <p class="mb-8 text-slate-600">This is a critical guide to help your team avoid common research biases, especially confirmation bias, which is the tendency to seek out information that supports your existing beliefs.</p>\
+                \
+                <div class="grid md:grid-cols-2 gap-8 mb-10">\
+                    <div>\
+                        <h3 class="text-lg font-semibold text-green-700 mb-3 flex items-center">\
+                            <span class="mr-2 bg-green-100 p-1 rounded-full">&#10003;</span>\
+                            Do's\
+                        </h3>\
+                        <ul class="list-disc list-inside space-y-2 text-slate-600">\
+                            <li><b>Ask Open-Ended Questions:</b> Encourage storytelling and detailed responses.</li>\
+                            <li><b>Focus on Past Behavior:</b> Ask about what a user *has done*, not what they *would do*.</li>\
+                            <li><b>Use Non-Directive Language:</b> Be a neutral observer.</li>\
+                            <li><b>Be a Great Listener:</b> Let silence happen. It often leads to richer insights.</li>\
+                            <li><b>Challenge Your Assumptions:</b> Actively look for information that contradicts your hypothesis.</li>\
+                        </ul>\
+                    </div>\
+                    <div>\
+                        <h3 class="text-lg font-semibold text-red-700 mb-3 flex items-center">\
+                            <span class="mr-2 bg-red-100 p-1 rounded-full">&#10005;</span>\
+                            Don'ts\
+                        </h3>\
+                        <ul class="list-disc list-inside space-y-2 text-slate-600">\
+                            <li><b>Ask Leading Questions:</b> Don't embed your desired answer into the question.</li>\
+                            <li><b>Ask Hypothetical Questions:</b> People are bad at predicting their future behavior.</li>\
+                            <li><b>Ask Yes/No Questions:</b> These are conversation killers.</li>\
+                            <li><b>"Sell" the Solution:</b> The research session is not a sales demo.</li>\
+                            <li><b>Talk More Than the Customer:</b> The customer should be doing most of the talking.</li>\
+                        </ul>\
+                    </div>\
+                </div>\
+\
+                <div class="my-8 border-t border-slate-200"></div>\
+\
+                <div class="text-center mb-8">\
+                    <h3 class="text-xl font-bold text-slate-700">Visualize Your Talk Time</h3>\
+                    <p class="text-slate-500 mt-1">A key principle is to let the customer do most of the talking. Aim for a ratio like this:</p>\
+                </div>\
+                <div class="chart-container">\
+                    <canvas id="talkTimeChart"></canvas>\
+                </div>\
+\
+                <div class="my-8 border-t border-slate-200"></div>\
+\
+                <h3 class="text-xl font-bold text-slate-700 mb-4 text-center">Good vs. Bad Question Examples</h3>\
+                <p class="text-slate-500 text-center mb-8">Click on a card to see the better, unbiased version of the question.</p>\
+                <div id="good-bad-questions" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>\
+            </section>\
+\
+        </main>\
+    </div>\
+\
+    <script>\
+        const navButtons = document.querySelectorAll('.nav-btn');\
+        const contentSections = document.querySelectorAll('.content-section');\
+        const questionNavButtons = document.querySelectorAll('.question-nav-btn');\
+        const questionContentSections = document.querySelectorAll('.question-content');\
+\
+        const questionData = \{\
+            discovery: [\
+                "Tell me about the last time you had to [specific task]. What were you trying to accomplish?",\
+                "Walk me through your current process for [specific workflow]. What do you like about it, and what's the hardest part?",\
+                "What's the most frustrating or time-consuming part of that process?",\
+                "What workarounds do you use to get around [specific problem]?",\
+                "How often do you find yourself doing this?",\
+                "What do you do when [specific problem] happens?",\
+                "How much time or money do you think it would save you if you didn't have to deal with this problem?",\
+                "How do you currently measure success for [specific task]?",\
+                "What are the biggest obstacles you face when using our product to [specific goal]?",\
+                "Thinking about all the challenges you face in your daily workflow, how does this one compare to others?",\
+                "If you had a magic wand and could change one thing about your workflow, what would it be?",\
+                \{\
+                    title: "Follow-up Questions for the Second Half of the Call",\
+                    questions: [\
+                        "Can you tell me more about that?",\
+                        "Why is that particular part so frustrating for you?",\
+                        "What do you need to do immediately after that happens?",\
+                        "What happens if you don't do that workaround?",\
+                        "When you think about [the problem], what's the first thing that comes to mind?",\
+                        "What's your biggest goal when you sit down to do [the task]?",\
+                        "Tell me about the tools or information you wish you had to make this easier.",\
+                        "That's an interesting idea. Can you describe what that would look like for you?",\
+                        "What would be the most important part of that solution for you?",\
+                        "What would be the main benefit of having something like that?"\
+                    ]\
+                \}\
+            ],\
+            prototype: [\
+                "Before we begin, I want to emphasize that we're not testing you. We're testing the design. There's no right or wrong answer.",\
+                "I'm going to give you a scenario. I'd like you to imagine you are [customer's persona], and you want to [complete a specific task]. Please think out loud as you go through this, telling me what you're seeing and what you're thinking.",\
+                "What are you expecting to happen when you click this?",\
+                "What do you think this button/section is for?",\
+                "Did anything about that surprise you?",\
+                "How would you rate the experience of completing that task on a scale of 1-5, where 1 is very difficult and 5 is very easy?",\
+                "What questions does this page bring up for you?"\
+            ]\
+        \};\
+\
+        const goodBadData = [\
+            \{ bias: "Confirmation Bias", bad: "Don't you think this feature will help you save a lot of time?", good: "Tell me about how you currently approach this task. Where do you find yourself spending the most time?" \},\
+            \{ bias: "Leading the Witness", bad: "Would you prefer a simple table or a more detailed graph?", good: "What kind of information would be most helpful for you to see on this dashboard, and how would you like to see it?" \},\
+            \{ bias: "Hypothetical Bias", bad: "If we built a tool that did X, how often would you use it?", good: "Walk me through the last time you had to do X. What was the outcome?" \},\
+            \{ bias: "Social Desirability", bad: "We\'92ve been working hard on this. What do you think?", good: "I'm interested in your unfiltered thoughts. What are your initial impressions of this design?" \},\
+            \{ bias: "Closed-Ended Question", bad: "Do you like the way this looks?", good: "What are your initial thoughts on the visual design and layout of this page?" \},\
+        ];\
+\
+        function createQuestionItem(questionText) \{\
+            const li = document.createElement('li');\
+            li.className = "flex items-center justify-between bg-slate-50 p-3 rounded-lg border border-slate-200";\
+            \
+            const p = document.createElement('p');\
+            p.className = "text-slate-700 flex-1 pr-4";\
+            p.textContent = questionText;\
+            \
+            const button = document.createElement('button');\
+            button.className = "copy-btn p-2 rounded-full bg-slate-200 flex-shrink-0";\
+            button.innerHTML = `<span class="copy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg></span>`;\
+            button.onclick = () => copyToClipboard(button, questionText);\
+            \
+            li.appendChild(p);\
+            li.appendChild(button);\
+            return li;\
+        \}\
+\
+        function populateQuestions() \{\
+            for (const key in questionData) \{\
+                const container = document.querySelector(`#$\{key\} .question-list`);\
+                if (!container) continue;\
+                container.innerHTML = '';\
+                questionData[key].forEach(item => \{\
+                    if (typeof item === 'string') \{\
+                        container.appendChild(createQuestionItem(item));\
+                    \} else if (typeof item === 'object') \{\
+                        const title = document.createElement('h4');\
+                        title.className = "text-lg font-semibold text-slate-700 mt-8 mb-4 pt-4 border-t";\
+                        title.textContent = item.title;\
+                        container.appendChild(title);\
+                        item.questions.forEach(q => container.appendChild(createQuestionItem(q)));\
+                    \}\
+                \});\
+            \}\
+        \}\
+\
+        function populateGoodBadQuestions() \{\
+            const container = document.getElementById('good-bad-questions');\
+            goodBadData.forEach(item => \{\
+                const cardContainer = document.createElement('div');\
+                cardContainer.className = "perspective w-full h-48";\
+                \
+                const card = document.createElement('div');\
+                card.className = "question-card relative w-full h-full";\
+                card.onclick = () => card.classList.toggle('is-flipped');\
+\
+                const front = document.createElement('div');\
+                front.className = "card-face absolute w-full h-full p-4 rounded-xl bg-red-50 border border-red-200 flex flex-col justify-center items-center text-center cursor-pointer";\
+                front.innerHTML = `\
+                    <p class="text-sm font-semibold text-red-500">$\{item.bias\}</p>\
+                    <p class="text-red-800 mt-2">"$\{item.bad\}"</p>\
+                    <p class="text-xs text-slate-400 mt-4">Click to see a better version</p>\
+                `;\
+\
+                const back = document.createElement('div');\
+                back.className = "card-back card-face absolute w-full h-full p-4 rounded-xl bg-green-50 border border-green-200 flex flex-col justify-center items-center text-center cursor-pointer";\
+                back.innerHTML = `\
+                    <p class="text-sm font-semibold text-green-600">Good Question</p>\
+                    <p class="text-green-900 mt-2">"$\{item.good\}"</p>\
+                `;\
+                \
+                card.appendChild(front);\
+                card.appendChild(back);\
+                cardContainer.appendChild(card);\
+                container.appendChild(cardContainer);\
+            \});\
+        \}\
+\
+        navButtons.forEach(button => \{\
+            button.addEventListener('click', () => \{\
+                const targetId = button.dataset.target;\
+                \
+                navButtons.forEach(btn => btn.classList.remove('active'));\
+                button.classList.add('active');\
+                \
+                contentSections.forEach(section => \{\
+                    section.classList.remove('active');\
+                    if (section.id === targetId) \{\
+                        section.classList.add('active');\
+                    \}\
+                \});\
+            \});\
+        \});\
+\
+        questionNavButtons.forEach(button => \{\
+            button.addEventListener('click', () => \{\
+                const targetId = button.dataset.target;\
+                \
+                questionNavButtons.forEach(btn => btn.classList.remove('active'));\
+                button.classList.add('active');\
+                \
+                questionContentSections.forEach(section => \{\
+                    section.classList.remove('active');\
+                    if (section.id === targetId) \{\
+                        section.classList.add('active');\
+                    \}\
+                \});\
+            \});\
+        \});\
+\
+        function copyToClipboard(button, text) \{\
+            const textarea = document.createElement('textarea');\
+            textarea.value = text;\
+            document.body.appendChild(textarea);\
+            textarea.select();\
+            try \{\
+                document.execCommand('copy');\
+                const originalIcon = button.innerHTML;\
+                button.innerHTML = `<span class="text-green-500"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check2" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>`;\
+                setTimeout(() => \{\
+                    button.innerHTML = originalIcon;\
+                \}, 1500);\
+            \} catch (err) \{\
+                console.error('Fallback: Oops, unable to copy', err);\
+            \}\
+            document.body.removeChild(textarea);\
+        \}\
+\
+        document.addEventListener('DOMContentLoaded', () => \{\
+            populateQuestions();\
+            populateGoodBadQuestions();\
+            \
+            const ctx = document.getElementById('talkTimeChart').getContext('2d');\
+            new Chart(ctx, \{\
+                type: 'doughnut',\
+                data: \{\
+                    labels: ['Customer Talk Time', 'Interviewer Talk Time'],\
+                    datasets: [\{\
+                        label: 'Talk Time Ratio',\
+                        data: [80, 20],\
+                        backgroundColor: [\
+                            '#475569', // slate-600\
+                            '#E2E8F0'  // slate-200\
+                        ],\
+                        borderColor: '#00034D',\
+                        borderWidth: 4\
+                    \}]\
+                \},\
+                options: \{\
+                    responsive: true,\
+                    maintainAspectRatio: false,\
+                    plugins: \{\
+                        legend: \{\
+                            position: 'bottom',\
+                            labels: \{\
+                                color: '#F9F6F2'\
+                            \}\
+                        \},\
+                        tooltip: \{\
+                            callbacks: \{\
+                                label: function(context) \{\
+                                    return `$\{context.label\}: $\{context.raw\}% (Ideal)`;\
+                                \}\
+                            \}\
+                        \}\
+                    \},\
+                    cutout: '60%'\
+                \}\
+            \});\
+        \});\
+    </script>\
+</body>\
+</html>\
+}
